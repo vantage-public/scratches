@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Web account
+columns:
+  id: { type: int, flags: [id, auto] }
+  volunteer_id: { type: int, label: Volunteer, flags: [mandatory], references: volunteer }
+  email: { type: string, flags: [title, mandatory, searchable] }
+  password_hash: { type: string, flags: [hidden] }
+  status: { type: string, enum: [active, disabled], default: active }

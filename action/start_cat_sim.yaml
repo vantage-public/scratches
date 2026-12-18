@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Wake up the cats
+returns:
+  started: { type: int }
+body: |
+  // One simulated wanderer per real cat that isn't on the map yet.
+  let rooms = table("room").limit(100).list().map(|r| #{ id: r.id, name: r.name });
+  let room_ids = rooms.map(|r| r.id);
+  if room_ids.is_empty() { fail("There are no rooms to wander in"); }
+  let live = table("cat_position").ids().map(|i| i.to_string());
+  let started = 0;
+  for c in table("cat").limit(500).list() {
+    if live.contains(c.id.to_string()) { continue; }
+    let home = if c.room_id == () { room_ids[0] } else { c.room_id };
+    if spawn_sim("cat", #{ cat_id: c.id, name: c.name, room_id: home, rooms: rooms, badness: c.badness }) {
+      started += 1;
+    }
+  }
+  #{ started: started }

@@ -1,0 +1,8 @@
+{ "demo": [
+  { "role": "Aisha Khan", "email": "aisha@example.org", "password": "scratches-demo-2026" },
+  { "role": "Ben Lowe", "email": "ben@example.org", "password": "scratches-demo-2026" },
+  { "role": "Carla Mendes", "email": "carla@example.org", "password": "scratches-demo-2026" },
+  { "role": "Dev Patel", "email": "dev@example.org", "password": "scratches-demo-2026" },
+  { "role": "Eve Novak", "email": "eve@example.org", "password": "scratches-demo-2026" },
+  { "role": "Finn O'Brien", "email": "finn@example.org", "password": "scratches-demo-2026" }
+] }

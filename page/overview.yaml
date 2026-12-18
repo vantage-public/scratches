@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Shelter overview
+status: latest
+body:
+  - kind: row
+    children:
+      - kind: stat
+        observe: cat
+        params: { label: Cats in the shelter, icon: Cat, color: blue }
+      - kind: stat
+        observe: scratch
+        params: { label: Scratches logged, icon: Zap, color: orange }
+      - kind: stat
+        observe:
+          script: 'scenery("scratch").where("severity", "deep")'
+        params: { label: "Deep ones (call my mum)", icon: TriangleAlert, color: red }
+      - kind: stat
+        observe: impression
+        params: { label: Bortis impressions, icon: Crown, color: yellow }
+      - kind: stat
+        observe: fan_note
+        params: { label: Biscuit fan notes, icon: Heart, color: pink }
+  - kind: row
+    children:
+      - kind: chart
+        observe:
+          script: 'scenery("cat").sort("scratch_count", "desc")'
+        height: 260
+        params: { x: name, y: scratch_count, chart_type: bar, label: Scratches per cat, value_labels: true }
+      - kind: chart
+        observe:
+          script: 'scenery("cat").sort("badness", "desc")'
+        height: 260
+        params: { x: name, y: badness, chart_type: bar, label: "Badness (out of 10)", value_labels: true }
+  - kind: divider
+    label: Latest scratches
+  - kind: grid
+    name: latest
+    observe: scratch
+    params:
+      columns:
+        happened_at: { label: When, render: relative, width: 130 }
+        cat.name: { label: Cat, width: 120 }
+        volunteer.name: { label: Scratched, width: 140 }
+        severity:
+          label: How bad
+          color: { muted: [light], warning: [medium], danger: [deep] }
+          labels: { light: A wee nick, medium: Ouch, deep: Call my mum }
+          width: 120
+        note: { label: What happened, width: 320 }
+      default_sort: { column: happened_at, direction: desc }

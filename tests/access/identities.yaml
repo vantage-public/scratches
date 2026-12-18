@@ -1,0 +1,9 @@
+# Who the access tests run as. The volunteers carry the fields a real website sign-in writes
+# (see action/sign_in.yaml), with an expiry far ahead so `session.valid` passes.
+volunteer:
+  aisha: { fields: { account_id: 1, volunteer_id: 1, volunteer_name: Aisha Khan, expires_at: "2099-01-01T00:00:00Z" } }
+  finn: { fields: { account_id: 6, volunteer_id: 6, volunteer_name: Finn O'Brien, expires_at: "2099-01-01T00:00:00Z" } }
+intruder:
+  wrong_password: { sign_in: { action: sign_in, params: { email: aisha@example.org, password: not-her-password } } }
+visitor:
+  signed_out: {}

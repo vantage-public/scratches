@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Cat
+columns:
+  id: { type: int, flags: [id, auto] }
+  name: { type: string, flags: [title, mandatory, searchable] }
+  room_id: { type: int, label: Room, references: room }
+  room.name: { type: string, label: Room }
+  colour: { type: string }
+  born: { type: date }
+  arrived: { type: date }
+  notes: { type: string }
+  badness: { type: int, label: Badness (1–10) }
+  badness_reason: { type: string, label: Why }
+  scratch_count: { type: int, label: Scratches, rollup: { relation: scratches, op: count } }
+hook:
+  normalise: |
+    for f in ["name", "colour", "notes", "badness_reason"] {
+      if record[f] != () { record[f].trim(); }  // trim() works in place
+    }
+    record
+  validate: |
+    if record.name == () || record.name == "" { throw "Every cat needs a name" }
+    if record.badness != () && (record.badness < 1 || record.badness > 10) {
+      throw "Badness goes from 1 (angel) to 10 (public enemy)"
+    }
+references:
+  scratches: { table: scratch, kind: has_many, foreign_key: cat_id }
+  fan_notes: { table: fan_note, kind: has_many, foreign_key: cat_id }

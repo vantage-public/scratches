@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Live cat map
+body:
+  - kind: label
+    params:
+      text: "Where the simulated cats are right now. This is the website's live map; it never changes anyone's real room."
+  - kind: grid
+    name: live_cats
+    observe: cat_position
+    params:
+      columns:
+        name: { label: Cat }
+        room_name: { label: Room }
+        activity: { label: Doing }
+        door: { label: In a doorway }
+        badness:
+          label: Badness
+          color: { success: [1, 2, 3], warning: [4, 5, 6], red: [7, 8, 9, 10] }
+      default_sort: { column: name, direction: asc }

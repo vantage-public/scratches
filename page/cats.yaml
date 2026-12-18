@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Cats
+status: cats
+body:
+  - kind: row
+    children:
+      - kind: binder
+        name: cats
+        observe: cat
+        params:
+          columns:
+            name: { label: Name, width: 110, pin: true }
+            badness:
+              label: Badness
+              color: { success: [1, 2, 3], warning: [4, 5, 6], red: [7, 8, 9, 10] }
+              tooltip: "Your verdict, 1 (angel) to 10 (public enemy)"
+              width: 80
+            scratch_count: { label: Scratches, width: 90 }
+            room.name: { label: Room, width: 130 }
+            badness_reason: { label: Why, width: 300 }
+            colour: { label: Colour, width: 160 }
+            arrived: { label: Arrived, width: 110 }
+          default_sort: { column: scratch_count, direction: desc }
+      - kind: image
+        when: 'cats.selected_id != ""'
+        src: "web/volunteers/public/portraits/${cats.selected_id}.svg"
+        width: 220
+        height: 230

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Rooms
+body:
+  - kind: binder
+    name: rooms
+    observe: room
+    params:
+      columns:
+        name: { label: Room, width: 160 }
+        cat_count: { label: Cats, width: 80 }
+        description: { label: Description, width: 480 }
+      default_sort: { column: name, direction: asc }

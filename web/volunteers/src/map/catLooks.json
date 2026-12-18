@@ -1,0 +1,68 @@
+{
+  "1": {
+    "fur": "#343a40",
+    "marks": "#f8f9fa",
+    "coat": "tuxedo",
+    "extra": "none"
+  },
+  "2": {
+    "fur": "#868e96",
+    "marks": "#495057",
+    "coat": "stripes",
+    "extra": "headband"
+  },
+  "3": {
+    "fur": "#f76707",
+    "marks": "#d9480f",
+    "coat": "stripes",
+    "extra": "scarf"
+  },
+  "4": {
+    "fur": "#5c3d2e",
+    "marks": "#e8590c",
+    "coat": "patches",
+    "extra": "none"
+  },
+  "5": {
+    "fur": "#f8f9fa",
+    "marks": "#dee2e6",
+    "coat": "plain",
+    "extra": "none"
+  },
+  "6": {
+    "fur": "#adb5bd",
+    "marks": "#868e96",
+    "coat": "plain",
+    "extra": "tiara"
+  },
+  "7": {
+    "fur": "#ffe8cc",
+    "marks": "#ffd8a8",
+    "coat": "plain",
+    "extra": "halo"
+  },
+  "8": {
+    "fur": "#212529",
+    "marks": "#343a40",
+    "coat": "plain",
+    "extra": "none"
+  },
+  "9": {
+    "fur": "#fd7e14",
+    "marks": "#c2410c",
+    "coat": "stripes",
+    "extra": "none"
+  },
+  "10": {
+    "fur": "#fff4e6",
+    "marks": "#5c4033",
+    "coat": "points",
+    "extra": "none"
+  },
+  "11": {
+    "fur": "#f59f00",
+    "marks": "#d9480f",
+    "coat": "stripes",
+    "extra": "combover"
+  }
+}

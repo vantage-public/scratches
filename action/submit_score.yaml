@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Submit a Pat the Biscuit score
+params:
+  score: { type: int }
+returns:
+  id: { type: int }
+rate_limit: { per_second: 1, burst: 3 }
+body: |
+  // The game_score table's hook refuses scores no honest round can reach.
+  let id = table("game_score").insert(#{
+    volunteer_id: session.volunteer_id,
+    score: args.score,
+    played_at: now(),
+  });
+  #{ id: id }

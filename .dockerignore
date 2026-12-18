@@ -1,0 +1,21 @@
+# Secrets: every env file stays out (the container gets environment variables instead).
+.env
+.env.*
+!.env.example
+# Not read by the server.
+.agents
+.claude
+.git
+.github
+.playwright-mcp
+.cache
+data
+docs
+refs
+scripts
+tests
+**/*-schema-*.json
+**/README.md
+web/*/node_modules
+web/*/dist
+web/*/test

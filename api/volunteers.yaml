@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=./api-schema-1.json
+title: Scratch Map
+entities:
+  - name: cats
+    observe: cat
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [name, room_id, room.name, colour, notes, scratch_count, badness, badness_reason, arrived]
+      filter: [room_id]
+      default_sort: -scratch_count
+    # scratch_count is a roll-up over scratches; re-read so new scratches show up in the counts.
+    api: { refresh: 30 }
+  - name: rooms
+    observe: room
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [name, description, cat_count]
+      default_sort: name
+    # cat_count is a roll-up over cats; re-read so a moved or new cat shows up in the counts.
+    api: { refresh: 30 }
+  - name: scratches
+    observe: scratch
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [happened_at, cat_id, cat.name, volunteer.name, severity, note]
+      filter: [cat_id]
+      default_sort: -happened_at
+  - name: impressions
+    observe: impression
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [happened_at, what_happened, convincing, volunteer.name]
+      filter: [convincing]
+      default_sort: -happened_at
+  - name: fan_notes
+    observe: fan_note
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [created_at, cat_id, volunteer.name, message]
+      filter: [cat_id]
+      default_sort: -created_at
+  - name: game_scores
+    observe: game_score
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [score, volunteer.name, played_at]
+      default_sort: -score
+  - name: cat_positions
+    observe: cat_position
+    deny: { actions: [insert, update, delete] }
+    params:
+      columns: [name, room_id, x, y, door, activity, badness, updated_at]
+
+actions: [sign_in, sign_out, log_scratch, log_impression, add_cat, move_cat, leave_fan_note, submit_score, start_cat_sim]
+
+auth:
+  local:
+    session:
+      sign_in: [sign_in]
+  prod:
+    session:
+      sign_in: [sign_in]

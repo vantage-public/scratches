@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Move to another room
+params:
+  cat_id: { type: int }
+  room_id: { type: int }
+body: |
+  if table("cat").get(args.cat_id) == () { fail("No such cat"); }
+  if table("room").get(args.room_id) == () { fail("No such room"); }
+  table("cat").patch(args.cat_id, #{ room_id: args.room_id });
+  #{ ok: true }

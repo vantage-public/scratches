@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+<title>Tiger, a cartoon cat</title>
+<circle cx="200" cy="200" r="190" fill="#ffd8a8"/>
+<circle cx="200" cy="200" r="150" fill="#ffffff" fill-opacity="0.35"/>
+<path d="M95 420 C95 330 130 290 200 290 C270 290 305 330 305 420 Z" fill="#fd7e14"/>
+<ellipse cx="200" cy="380" rx="50" ry="60" fill="#c2410c" fill-opacity="0.55"/>
+<path d="M110 150 L120 55 L185 115 Z" fill="#fd7e14"/>
+<path d="M290 150 L280 55 L215 115 Z" fill="#fd7e14"/>
+<path d="M125 135 L130 80 L170 118 Z" fill="#ffa8a8"/>
+<path d="M275 135 L270 80 L230 118 Z" fill="#ffa8a8"/>
+<ellipse cx="200" cy="195" rx="105" ry="98" fill="#fd7e14"/>
+<path d="M175 112 Q180 135 172 150 M200 108 Q202 132 200 148 M225 112 Q220 135 228 150" stroke="#c2410c" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M100 190 Q118 195 128 205 M102 215 Q118 216 128 224 M300 190 Q282 195 272 205 M298 215 Q282 216 272 224" stroke="#c2410c" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="160" cy="190" rx="21" ry="19" fill="#ffffff"/><circle cx="162" cy="192" r="11" fill="#51cf66"/><ellipse cx="162" cy="192" rx="4" ry="6" fill="#2b2118"/><ellipse cx="240" cy="190" rx="21" ry="19" fill="#ffffff"/><circle cx="242" cy="192" r="11" fill="#51cf66"/><ellipse cx="242" cy="192" rx="4" ry="6" fill="#2b2118"/><path d="M138 172 L182 172" stroke="#2b2118" stroke-width="6" stroke-linecap="round"/><path d="M216 160 Q240 146 264 158" stroke="#2b2118" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M190 220 L210 220 L200 232 Z" fill="#e64980"/><path d="M184 250 Q200 244 216 252" stroke="#2b2118" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M150 232 L88 222 M150 242 L86 246 M250 232 L312 222 M250 242 L314 246" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 300 L338 338" stroke="#5c4033" stroke-width="10" stroke-linecap="round"/><circle cx="286" cy="286" r="26" fill="#e7f5ff" fill-opacity="0.6" stroke="#495057" stroke-width="7"/>
+<path d="M18 30 H213 Q225 30 225 42 V74 Q225 86 213 86 H70 L50 106 L54 86 H18 Q6 86 6 74 V42 Q6 30 18 30 Z" fill="#ffffff" stroke="#2b2118" stroke-width="3"/>
+<text x="116" y="65" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="18" font-weight="bold" fill="#2b2118">Hmm. Undecided.</text>
+</svg>

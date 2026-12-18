@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Scratches
+body:
+  - kind: binder
+    name: scratch_log
+    observe: scratch
+    params:
+      columns:
+        happened_at: { label: When, render: relative, width: 130 }
+        cat.name: { label: Cat, width: 120 }
+        volunteer.name: { label: Scratched, width: 140 }
+        severity:
+          label: How bad
+          color: { muted: [light], warning: [medium], danger: [deep] }
+          labels: { light: A wee nick, medium: Ouch, deep: Call my mum }
+          width: 120
+        note: { label: What happened, width: 360 }
+      default_sort: { column: happened_at, direction: desc }
+      filter: [severity, cat_id, volunteer_id]

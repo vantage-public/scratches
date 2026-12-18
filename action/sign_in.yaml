@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Sign in
+params:
+  email: { type: string }
+  password: { type: string }
+returns:
+  token: { type: string }
+rate_limit: { per_second: 1, burst: 5 }
+body: |
+  let id = session.check_password(#{ email: args.email }, args.password, "password_hash");
+  if id == () { fail("Wrong email or password. The cats saw that."); }
+  let acc = session.identity(id);
+  if acc.status != "active" { fail("This account is switched off. Ask the shelter office."); }
+  let v = table("volunteer").get(acc.volunteer_id);
+  let token = session.create(id, #{ volunteer_id: acc.volunteer_id, volunteer_name: v.name });
+  #{ token: token }

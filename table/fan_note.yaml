@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Fan note
+columns:
+  id: { type: int, flags: [id, auto] }
+  created_at: { type: timestamp, label: When, time_precision: minutes }
+  cat_id: { type: int, label: Cat, flags: [mandatory], references: cat }
+  cat.name: { type: string, label: Cat }
+  volunteer_id: { type: int, label: From, references: volunteer }
+  volunteer.name: { type: string, label: From }
+  message: { type: string, flags: [title, mandatory, searchable] }
+hook:
+  normalise: |
+    if record.message != () { record.message.trim(); }
+    record
+  validate: |
+    if record.message == () || record.message == "" { throw "A fan note needs some love in it" }
+    if record.message.len() > 280 { throw "Keep it under 280 characters. Biscuit has a short attention span." }

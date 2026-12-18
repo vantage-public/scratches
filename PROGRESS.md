@@ -1,0 +1,14 @@
+# Progress
+- [x] 1 Outline: rooms, cats, volunteers and scratches, a page each
+- [x] 2 Sample data: a shelter full of cats and a month of scratches
+- [x] 3 Working pages: volunteers sign in and see the scratchiest cats on their phones
+- [x] 3 Working pages: the owner's dashboard of scratches per cat and room
+- [x] 4 Quality: scratch levels coloured, dates and labels tidy
+- [x] 5 Rules and actions: a scratch needs a cat and a person; quick "I got scratched" button
+- [x] 6 People and access: volunteer sign-in, each volunteer edits only their own reports
+- [x] 7 Performance: every page and web screen within budget
+- [x] 8 Handover: what you can click, open questions
+- [x] 9 Web frontend: the rest of the volunteer screens
+- [ ] ~~10 Production readiness~~
+- [ ] ~~11 Deployment~~
+- [ ] ~~12 Delivery pipeline~~

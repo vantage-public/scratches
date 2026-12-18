@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Scratch
+columns:
+  id: { type: int, flags: [id, auto] }
+  happened_at: { type: timestamp, label: When, time_precision: minutes }
+  cat_id: { type: int, label: Cat, flags: [mandatory], references: cat }
+  cat.name: { type: string, label: Cat }
+  volunteer_id: { type: int, label: Scratched, flags: [mandatory], references: volunteer }
+  volunteer.name: { type: string, label: Scratched }
+  severity: { type: string, enum: [light, medium, deep], default: light }
+  note: { type: string, flags: [searchable] }
+hook:
+  normalise: |
+    if record.note != () { record.note.trim(); if record.note == "" { record.note = (); } }
+    record
+  validate: |
+    if !["light", "medium", "deep"].contains(record.severity) { throw "Pick light, medium or deep" }
+    // A few minutes of slack for clocks that run fast.
+    if record.happened_at != () && record.happened_at > now().add_minutes(5) {
+      throw "A scratch can't happen in the future. Even Thunder isn't that fast."
+    }

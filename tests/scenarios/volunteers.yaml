@@ -1,0 +1,128 @@
+# What volunteers do on the website, as Aisha, and what the shelter's rules refuse.
+fixtures: shelter
+vars:
+  thunder: { record: cat, id: 2 }
+  biscuit: { record: cat, id: 7 }
+  bortis: { record: cat, id: 11 }
+  sunroom: { record: room, id: 1 }
+  nursery: { record: room, id: 2 }
+  aisha: { record: volunteer, id: 1 }
+  aisha_scratches: { vista: scratch, where: { volunteer_id: 1 } }
+  impressions: { vista: impression, where: {} }
+  biscuit_notes: { vista: fan_note, where: { cat_id: 7 } }
+
+scenarios:
+  a-shift-at-the-shelter:
+    session: { app: volunteers, volunteer_id: 1, volunteer_name: Aisha Khan }
+    clock: 2026-12-18T10:00:00Z
+    steps:
+      - step: Aisha gets scratched by Thunder and logs it
+        do: { action: log_scratch, args: { cat_id: 2, severity: medium, note: "  Tried to pat him  " } }
+        assert:
+          - thunder.scratch_count == 2
+          - aisha.scratch_count == 1
+          - aisha_scratches.first().severity == "medium"
+          - aisha_scratches.first().note == "Tried to pat him"
+        what_if: [scratch-from-an-unknown-cat, scratch-with-a-made-up-severity, same-scratch-logged-twice]
+
+      - step: Aisha catches Bortis doing the act and files an impression
+        clock: +1h
+        do: { action: log_impression, args: { what_happened: "Declared the cat bed a very successful property.", convincing: uncanny } }
+        assert:
+          - impressions.count() == 1
+          - impressions.first().volunteer_id == 1
+        what_if: [impression-left-blank]
+
+      - step: Aisha pins a love note to Biscuit's fan wall
+        clock: +30m
+        do: { action: leave_fan_note, args: { cat_id: 7, message: "Best cat. No further questions." } }
+        assert:
+          - biscuit_notes.count() == 1
+          - biscuit_notes.first().volunteer_id == 1
+        what_if: [fan-note-left-blank, fan-note-too-long]
+
+      - step: Aisha plays Pat the Biscuit on her break and submits her score
+        clock: +2h
+        do: { action: submit_score, args: { score: 24 } }
+        assert:
+          - table("game_score").where("volunteer_id", 1).first().score == 24
+        what_if: [suspicious-score]
+
+      - step: A new cat arrives and Aisha adds it to the Kitten nursery
+        clock: +1h
+        do: { action: add_cat, args: { name: "  Sir Fluffington ", room_id: 2, colour: "Grey, judgemental" } }
+        assert:
+          - table("cat").where("name", "Sir Fluffington").count() == 1
+          - nursery.cat_count == 2
+        vars:
+          fluff: { record: cat, from: result.id }
+        what_if: [new-cat-without-a-name, new-cat-in-a-room-that-does-not-exist]
+
+      - step: Aisha moves the new cat to the Sunroom
+        do: { action: move_cat, args: { cat_id: $fluff, room_id: 1 } }
+        assert:
+          - fluff.room_id == 1
+          - sunroom.cat_count == 3
+          - nursery.cat_count == 1
+
+  # Decided by the owner on 2026-12-18: back-to-back reports both count.
+  same-scratch-logged-twice:
+    steps:
+      - step: Aisha logs Thunder's scratch, and then a second one a minute later
+        do: |
+          actions.log_scratch(#{ cat_id: 2, severity: "medium" });
+          actions.log_scratch(#{ cat_id: 2, severity: "medium" })
+        assert:
+          - thunder.scratch_count == 3
+          - aisha.scratch_count == 2
+
+  scratch-from-an-unknown-cat:
+    steps:
+      - step: Aisha logs a scratch for a cat id that doesn't exist
+        do: { action: log_scratch, args: { cat_id: 999, severity: light } }
+        fails: "No such cat"
+
+  scratch-with-a-made-up-severity:
+    steps:
+      - step: A scratch arrives with a severity the shelter doesn't use
+        do: { action: log_scratch, args: { cat_id: 2, severity: catastrophic } }
+        fails: "Pick light, medium or deep"
+
+  impression-left-blank:
+    steps:
+      - step: Aisha sends an impression with only spaces in it
+        do: { action: log_impression, args: { what_happened: "   ", convincing: somewhat } }
+        fails: "Tell us what Bortis did"
+
+  fan-note-left-blank:
+    steps:
+      - step: Aisha sends an empty fan note
+        do: { action: leave_fan_note, args: { cat_id: 7, message: "  " } }
+        fails: "needs some love in it"
+
+  fan-note-too-long:
+    steps:
+      - step: Aisha writes Biscuit a 300-character essay
+        do: |
+          let essay = "";
+          for i in 0..30 { essay += "Biscuit!! "; }
+          actions.leave_fan_note(#{ cat_id: 7, message: essay })
+        fails: "under 280 characters"
+
+  suspicious-score:
+    steps:
+      - step: A score of 500 arrives from the game
+        do: { action: submit_score, args: { score: 500 } }
+        fails: "That score is suspicious"
+
+  new-cat-without-a-name:
+    steps:
+      - step: Aisha tries to add a cat with a blank name
+        do: { action: add_cat, args: { name: "   ", room_id: 2 } }
+        fails: "Every cat needs a name"
+
+  new-cat-in-a-room-that-does-not-exist:
+    steps:
+      - step: Aisha picks a room that isn't there
+        do: { action: add_cat, args: { name: "Ghost", room_id: 99 } }
+        fails: "Pick a room for the cat"

@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Bortis did it again
+params:
+  what_happened: { type: string }
+  convincing: { type: string }
+body: |
+  // The impression table's hooks tidy the text and check it.
+  let id = table("impression").insert(#{
+    what_happened: args.what_happened,
+    convincing: args.convincing,
+    volunteer_id: session.volunteer_id,
+    happened_at: now(),
+  });
+  #{ id: id }

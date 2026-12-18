@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Switch website account off or on
+table: volunteer
+body: |
+  if !session.is_desktop() { fail("Only the shelter office switches accounts"); }
+  let acc = table("account").where("volunteer_id", row.id).first();
+  if acc == () { fail(`${row.name} has no website account yet. Set a website password to make one.`); }
+  if acc.status == "active" {
+    table("account").patch(acc.id, #{ status: "disabled" });
+    session.end_all(acc.id);  // signs them out of the website straight away
+    toast(`${row.name} can no longer sign in to the website.`, "success");
+  } else {
+    table("account").patch(acc.id, #{ status: "active" });
+    toast(`${row.name} can sign in to the website again.`, "success");
+  }
+  #{ ok: true }

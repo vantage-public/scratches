@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Web session
+columns:
+  id: { type: string, flags: [id] }
+  account_id: { type: int, references: account }
+  volunteer_id: { type: int }
+  volunteer_name: { type: string, flags: [title] }
+  expires_at: { type: string }

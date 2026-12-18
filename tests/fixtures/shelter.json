@@ -1,0 +1,19 @@
+{
+  "room": [
+    { "id": 1, "name": "Sunroom", "description": "Big windows, lots of shelves." },
+    { "id": 2, "name": "Kitten nursery", "description": "Small claws, many of them." },
+    { "id": 5, "name": "Broom cupboard", "description": "Empty. For now." }
+  ],
+  "volunteer": [
+    { "id": 1, "name": "Aisha Khan", "email": "aisha@example.org", "joined": "2025-03-14" },
+    { "id": 6, "name": "Finn O'Brien", "email": "finn@example.org", "joined": "2026-08-30" }
+  ],
+  "cat": [
+    { "id": 2, "name": "Thunder", "room_id": 2, "colour": "Grey tabby", "arrived": "2026-10-03", "badness": 9, "badness_reason": "Keeps a list." },
+    { "id": 7, "name": "Biscuit", "room_id": 1, "colour": "Cream", "arrived": "2026-07-07", "badness": 1, "badness_reason": "Pure of heart." },
+    { "id": 11, "name": "Bortis", "room_id": 1, "colour": "Orange", "arrived": "2026-09-15", "badness": 8, "badness_reason": "A menace to society." }
+  ],
+  "scratch": [
+    { "id": 1, "cat_id": 2, "volunteer_id": 6, "happened_at": "2026-12-16T17:00:00Z", "severity": "light", "note": "Picked up for brushing" }
+  ]
+}

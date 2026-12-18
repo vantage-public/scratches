@@ -1,0 +1,20 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Add a cat
+params:
+  name: { type: string }
+  room_id: { type: int }
+  colour: { type: string, required: false }
+  notes: { type: string, required: false }
+returns:
+  id: { type: int }
+body: |
+  // The cat table's hooks tidy the text and require a name.
+  if table("room").get(args.room_id) == () { fail("Pick a room for the cat"); }
+  let id = table("cat").insert(#{
+    name: args.name,
+    room_id: args.room_id,
+    colour: args.colour,
+    notes: args.notes,
+  });
+  #{ id: id }

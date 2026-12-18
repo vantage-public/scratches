@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Fan notes
+body:
+  - kind: binder
+    name: fan_notes
+    observe: fan_note
+    params:
+      allow_add: false
+      columns:
+        created_at: { label: When, render: relative }
+        cat.name: { label: Cat }
+        volunteer.name: { label: From }
+        message: { label: Message }
+      default_sort: { column: created_at, direction: desc }

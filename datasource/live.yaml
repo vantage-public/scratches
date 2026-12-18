@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=./datasource-schema-1.json
+type: faker
+description: Simulated cat wanderings for the website's room map. Lives in memory; never touches the shelter database.
+sims:
+  cat:
+    table: cat_position
+    script: !include ../sims/cat.rhai
+    clock: 1
+    spawn:
+      burst: 0
+      max: 200

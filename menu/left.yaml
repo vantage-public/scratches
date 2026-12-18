@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=./menu-schema-1.json
+title: Cat Shelter
+items:
+  - page: overview
+    label: Overview
+    icon: LayoutDashboard
+  - section: The shelter
+    children:
+      - page: cats
+        label: Cats
+        icon: Cat
+      - page: scratches
+        label: Scratches
+        icon: Zap
+      - page: rooms
+        label: Rooms
+        icon: House
+      - page: volunteers
+        label: Volunteers
+        icon: Users
+  - section: Just for fun
+    children:
+      - page: bortis
+        label: Bortis
+        icon: Crown
+      - page: fan_notes
+        label: Biscuit fan notes
+        icon: Heart
+      - page: game_scores
+        label: Hall of Purr
+        icon: Trophy
+      - page: live_cats
+        label: Live cat map
+        icon: Map

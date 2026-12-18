@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Impression
+columns:
+  id: { type: int, flags: [id, auto] }
+  happened_at: { type: timestamp, label: When, time_precision: minutes }
+  what_happened: { type: string, label: What happened, flags: [title, mandatory, searchable] }
+  convincing: { type: string, enum: [barely, somewhat, uncanny], default: somewhat }
+  volunteer_id: { type: int, label: Seen by, references: volunteer }
+  volunteer.name: { type: string, label: Seen by }
+hook:
+  normalise: |
+    if record.what_happened != () { record.what_happened.trim(); }
+    record
+  validate: |
+    if record.what_happened == () || record.what_happened == "" { throw "Tell us what Bortis did" }
+    if !["barely", "somewhat", "uncanny"].contains(record.convincing) { throw "Pick barely, somewhat or uncanny" }

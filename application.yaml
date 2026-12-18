@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=./application-schema-1.json
+# Each profile reads .env.<profile>; every one sets SECRET_POSTGRES_URL.
+profiles:
+  local: {}  # .env.local: the composer Postgres (composer.yaml)
+  prod: {}   # the cluster's Postgres; the deploy passes SECRET_POSTGRES_URL as an env var
+session:
+  table: web_session
+  identity: account
+  valid: >-
+    (identity == () || identity.status == "active")
+    && (session.assumed || session.expires_at > now())
+  principal: |
+    if identity == () {
+      #{ name: if session.volunteer_name == () { "desktop" } else { session.volunteer_name } }
+    } else {
+      #{ name: session.volunteer_name, id: session.volunteer_id }
+    }
+  fields:
+    account_id: {}
+    volunteer_id: {}
+    volunteer_name: {}
+    expires_at: {}
+  signed_out: [sign_in]

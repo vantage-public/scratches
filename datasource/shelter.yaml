@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=./datasource-schema-1.json
+# The URL comes from the active profile's SECRET_POSTGRES_URL: local = the composer Postgres
+# (composer.yaml, host `postgres:5432`, rewritten to the published port), prod = the cluster's.
+# Schema: tests/schema.sql, loaded by ingress.sh.
+type: postgres
+description: Cats, rooms, volunteers and scratches, on Postgres.
+url: ${secret.postgres_url}
+notify: true

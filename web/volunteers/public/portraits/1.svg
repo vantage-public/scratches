@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+<title>Mittens, a cartoon cat</title>
+<circle cx="200" cy="200" r="190" fill="#d3f9d8"/>
+<circle cx="200" cy="200" r="150" fill="#ffffff" fill-opacity="0.35"/>
+<path d="M95 420 C95 330 130 290 200 290 C270 290 305 330 305 420 Z" fill="#343a40"/>
+<ellipse cx="200" cy="380" rx="50" ry="60" fill="#f8f9fa" fill-opacity="0.55"/>
+<path d="M110 150 L120 55 L185 115 Z" fill="#343a40"/>
+<path d="M290 150 L280 55 L215 115 Z" fill="#343a40"/>
+<path d="M125 135 L130 80 L170 118 Z" fill="#ffa8a8"/>
+<path d="M275 135 L270 80 L230 118 Z" fill="#ffa8a8"/>
+<ellipse cx="200" cy="195" rx="105" ry="98" fill="#343a40"/>
+<path d="M150 215 Q200 180 250 215 Q260 270 200 285 Q140 270 150 215 Z" fill="#f8f9fa"/>
+<path d="M160 292 L200 345 L240 292 Z" fill="#f8f9fa"/>
+<ellipse cx="135" cy="228" rx="16" ry="9" fill="#ff8787" fill-opacity="0.5"/><ellipse cx="265" cy="228" rx="16" ry="9" fill="#ff8787" fill-opacity="0.5"/>
+<ellipse cx="160" cy="190" rx="21" ry="19" fill="#ffffff"/><circle cx="162" cy="192" r="11" fill="#40c057"/><ellipse cx="162" cy="192" rx="4" ry="9" fill="#2b2118"/><circle cx="166" cy="186" r="3" fill="#ffffff"/><ellipse cx="240" cy="190" rx="21" ry="19" fill="#ffffff"/><circle cx="242" cy="192" r="11" fill="#40c057"/><ellipse cx="242" cy="192" rx="4" ry="9" fill="#2b2118"/><circle cx="246" cy="186" r="3" fill="#ffffff"/>
+<path d="M190 220 L210 220 L200 232 Z" fill="#e64980"/><path d="M180 240 Q190 252 200 240 Q210 252 220 240" stroke="#2b2118" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M150 232 L88 222 M150 242 L86 246 M250 232 L312 222 M250 242 L314 246" stroke="#adb5bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M170 300 L200 312 L170 326 Z M230 300 L200 312 L230 326 Z" fill="#e03131" stroke="#2b2118" stroke-width="2"/><circle cx="200" cy="312" r="6" fill="#c92a2a"/>
+<path d="M18 30 H191 Q203 30 203 42 V74 Q203 86 191 86 H70 L50 106 L54 86 H18 Q6 86 6 74 V42 Q6 30 18 30 Z" fill="#ffffff" stroke="#2b2118" stroke-width="3"/>
+<text x="104" y="65" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="18" font-weight="bold" fill="#2b2118">Belly? Go on.</text>
+</svg>

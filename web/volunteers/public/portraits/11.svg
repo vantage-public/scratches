@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+  <title>Bortis, an orange cat with a golden comb-over and a long red tie</title>
+  <!-- backdrop: a podium spotlight -->
+  <circle cx="200" cy="200" r="190" fill="#fff3bf"/>
+  <circle cx="200" cy="200" r="150" fill="#ffe8a3"/>
+
+  <!-- body and suit -->
+  <path d="M95 420 C95 330 130 290 200 290 C270 290 305 330 305 420 Z" fill="#1f2a44"/>
+  <path d="M160 292 L200 345 L240 292 Z" fill="#ffffff"/>
+  <!-- the tie, far too long -->
+  <path d="M190 300 L210 300 L216 318 L200 326 L184 318 Z" fill="#c92a2a"/>
+  <path d="M188 324 L212 324 L224 420 L176 420 Z" fill="#e03131"/>
+  <path d="M192 340 L208 340 M190 365 L210 365 M188 390 L212 390" stroke="#a51111" stroke-width="3"/>
+  <!-- flag pin -->
+  <rect x="248" y="318" width="16" height="10" fill="#ffffff" stroke="#1f2a44" stroke-width="1"/>
+  <rect x="248" y="318" width="7" height="5" fill="#364fc7"/>
+
+  <!-- pointing paw -->
+  <path d="M300 340 C330 320 345 290 350 262" stroke="#f08c00" stroke-width="26" stroke-linecap="round" fill="none"/>
+  <circle cx="352" cy="252" r="17" fill="#f59f00"/>
+  <path d="M352 236 L356 206" stroke="#f59f00" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- ears -->
+  <path d="M110 150 L120 55 L185 115 Z" fill="#f08c00"/>
+  <path d="M290 150 L280 55 L215 115 Z" fill="#f08c00"/>
+  <path d="M125 135 L130 80 L170 118 Z" fill="#ffa8a8"/>
+  <path d="M275 135 L270 80 L230 118 Z" fill="#ffa8a8"/>
+
+  <!-- head -->
+  <ellipse cx="200" cy="195" rx="105" ry="98" fill="#f59f00"/>
+  <!-- tabby stripes -->
+  <path d="M175 112 Q180 135 172 150 M200 108 Q202 132 200 148 M225 112 Q220 135 228 150" stroke="#d9480f" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M100 190 Q118 195 128 205 M102 215 Q118 216 128 224 M300 190 Q282 195 272 205 M298 215 Q282 216 272 224" stroke="#d9480f" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- the comb-over -->
+  <path d="M92 150 C110 70 230 50 312 105 C285 92 250 92 225 102 C255 104 280 112 300 128 C250 115 190 118 150 140 C130 148 108 152 92 150 Z" fill="#ffd43b" stroke="#f59f00" stroke-width="3"/>
+  <path d="M120 128 C170 100 240 95 290 112 M135 140 C180 120 235 116 280 126" stroke="#fab005" stroke-width="3" fill="none"/>
+
+  <!-- smug half-closed eyes -->
+  <ellipse cx="160" cy="190" rx="22" ry="16" fill="#ffffff"/>
+  <ellipse cx="240" cy="190" rx="22" ry="16" fill="#ffffff"/>
+  <ellipse cx="163" cy="194" rx="8" ry="11" fill="#2b2118"/>
+  <ellipse cx="243" cy="194" rx="8" ry="11" fill="#2b2118"/>
+  <path d="M136 186 Q160 170 184 186 L184 176 L136 176 Z" fill="#f59f00"/>
+  <path d="M216 186 Q240 170 264 186 L264 176 L216 176 Z" fill="#f59f00"/>
+  <path d="M136 186 Q160 172 184 186 M216 186 Q240 172 264 186" stroke="#d9480f" stroke-width="3" fill="none"/>
+  <!-- one raised eyebrow -->
+  <path d="M215 160 Q240 148 265 158" stroke="#d9480f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M138 166 Q160 162 182 168" stroke="#d9480f" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- nose and pursed mouth -->
+  <path d="M190 220 L210 220 L200 232 Z" fill="#e64980"/>
+  <ellipse cx="200" cy="252" rx="13" ry="9" fill="#c2255c"/>
+  <ellipse cx="200" cy="252" rx="6" ry="4" fill="#862e9c"/>
+
+  <!-- whiskers -->
+  <path d="M150 232 L88 222 M150 242 L86 246 M250 232 L312 222 M250 242 L314 246" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- speech bubble -->
+  <path d="M18 40 H170 Q182 40 182 52 V88 Q182 100 170 100 H70 L50 120 L54 100 H18 Q6 100 6 88 V52 Q6 40 18 40 Z" fill="#ffffff" stroke="#2b2118" stroke-width="3"/>
+  <text x="94" y="66" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="17" font-weight="bold" fill="#2b2118">Tremendous</text>
+  <text x="94" y="88" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="17" font-weight="bold" fill="#2b2118">kibble.</text>
+</svg>

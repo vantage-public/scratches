@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Volunteer
+columns:
+  id: { type: int, flags: [id, auto] }
+  name: { type: string, flags: [title, mandatory, searchable] }
+  email: { type: string, flags: [mandatory, searchable] }
+  phone: { type: string }
+  joined: { type: date }
+  scratch_count: { type: int, label: Scratches, rollup: { relation: scratches, op: count } }
+hook:
+  before_delete: |
+    let scratches = table("scratch").where("volunteer_id", id).count();
+    if scratches > 0 {
+      throw `${row.name} is in ${scratches} scratch report(s), so they stay on the books. Switch off their website account instead.`
+    }
+references:
+  scratches: { table: scratch, kind: has_many, foreign_key: volunteer_id }

@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Bortis
+record:
+  table: cat
+  id: "11"
+status: impressions
+body:
+  - kind: row
+    children:
+      - kind: image
+        src: web/volunteers/public/bortis.svg
+        width: 180
+        height: 190
+      - kind: column
+        frame: true
+        children:
+          - kind: label
+            params:
+              text: "${record.name} · ${record.room.name} · ${record.colour}"
+          - kind: label
+            params:
+              text: "${record.notes}"
+          - kind: label
+            params:
+              text: "Badness: ${record.badness}/10 · ${record.badness_reason}"
+      - kind: stat
+        observe: impression
+        params: { label: Impressions so far }
+      - kind: stat
+        observe:
+          script: 'scenery("impression").where("convincing", "uncanny")'
+        params: { label: Uncanny ones }
+  - kind: divider
+    label: Impressions log
+  - kind: binder
+    name: impressions
+    observe: impression
+    params:
+      columns:
+        happened_at: { label: When, render: relative, width: 120 }
+        convincing:
+          label: Convincing
+          color: { muted: [barely], warning: [somewhat], red: [uncanny] }
+          labels: { barely: Barely, somewhat: Somewhat, uncanny: Uncanny }
+          width: 110
+        volunteer.name: { label: Seen by, width: 140 }
+        what_happened: { label: What happened, width: 520 }
+      default_sort: { column: happened_at, direction: desc }

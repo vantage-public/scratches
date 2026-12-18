@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Room
+columns:
+  id: { type: int, flags: [id, auto] }
+  name: { type: string, flags: [title, mandatory, searchable] }
+  description: { type: string }
+  cat_count: { type: int, label: Cats, rollup: { relation: cats, op: count } }
+hook:
+  before_delete: |
+    let cats = table("cat").where("room_id", id).count();
+    if cats > 0 { throw `The ${row.name} still has ${cats} cat(s) in it. Move them out first.` }
+references:
+  cats: { table: cat, kind: has_many, foreign_key: room_id }

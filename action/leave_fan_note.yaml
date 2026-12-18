@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=./action-schema-1.json
+kind: script
+label: Leave a fan note
+params:
+  cat_id: { type: int }
+  message: { type: string }
+returns:
+  id: { type: int }
+body: |
+  // The fan_note table's hooks tidy the message and check its length.
+  if table("cat").get(args.cat_id) == () { fail("No such cat"); }
+  let id = table("fan_note").insert(#{
+    cat_id: args.cat_id,
+    volunteer_id: session.volunteer_id,
+    message: args.message,
+    created_at: now(),
+  });
+  #{ id: id }

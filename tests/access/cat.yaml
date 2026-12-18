@@ -1,0 +1,14 @@
+# Cats: every signed-in volunteer reads them all, badness ratings included.
+# Changes come only through "Add a cat" and "Move to another room"; the website's connection
+# refuses direct edits and deletes (checked by scripts/check_volunteer_writes.mjs).
+app: volunteers
+table: cat
+cases:
+  - name: volunteers see every cat
+    as: volunteer.*
+    list: { count: { min: 1 } }
+
+  - name: a volunteer sees Bortis's badness and why
+    as: volunteer.finn
+    record: { name: Bortis }
+    read: { visible: true, columns: { badness: shown, badness_reason: shown } }

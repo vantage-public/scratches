@@ -1,0 +1,19 @@
+# Website accounts hold the password hashes: only the sign-in built-ins reach them.
+app: volunteers
+table: account
+cases:
+  - name: a volunteer can't read anyone's account, their own included
+    as: volunteer.*
+    record: { email: aisha@example.org }
+    read: { visible: false }
+
+  - name: a volunteer can't switch an account back on or change it
+    as: volunteer.*
+    record: { email: finn@example.org }
+    patch: { status: active }
+    expect: refused
+
+  - name: signed-out visitors can't read accounts
+    as: visitor.signed_out
+    record: { email: aisha@example.org }
+    read: { visible: false }

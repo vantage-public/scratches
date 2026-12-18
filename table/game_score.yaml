@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=./table-schema-1.json
+datasource: shelter
+title: Game score
+columns:
+  id: { type: int, flags: [id, auto] }
+  played_at: { type: timestamp, label: Played, time_precision: minutes }
+  volunteer_id: { type: int, label: Player, references: volunteer }
+  volunteer.name: { type: string, label: Player, flags: [title] }
+  score: { type: int }
+hook:
+  validate: |
+    // A 30-second round can't honestly pass about 60 pats, and each menace costs 2.
+    if record.score == () || record.score < -100 || record.score > 80 {
+      throw "That score is suspicious. Biscuit has alerted the authorities."
+    }

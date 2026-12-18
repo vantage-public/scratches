@@ -1,0 +1,63 @@
+# What the shelter owner does on the desktop, and the rules that protect the records.
+fixtures: shelter
+vars:
+  thunder: { record: cat, id: 2 }
+  sunroom: { record: room, id: 1 }
+  cupboard: { record: room, id: 5 }
+  finn: { record: volunteer, id: 6 }
+
+scenarios:
+  tidying-up-the-records:
+    session: desktop
+    clock: 2026-12-18T18:00:00Z
+    steps:
+      - step: The owner rates Thunder a 10 after a bad week
+        do: |
+          table("cat").patch(2, #{ badness: 10, badness_reason: "  Upgraded. Keeps two lists now. " })
+        assert:
+          - thunder.badness == 10
+          - thunder.badness_reason == "Upgraded. Keeps two lists now."
+        what_if: [badness-off-the-scale]
+
+      - step: The owner removes the empty broom cupboard
+        do: |
+          table("room").delete(5)
+        assert:
+          - cupboard == ()
+        what_if: [deleting-a-room-with-cats-in-it]
+
+      - step: The owner backdates a scratch Finn reported on paper
+        do: |
+          table("scratch").insert(#{ cat_id: 2, volunteer_id: 6, happened_at: "2026-12-17T09:30:00Z", severity: "deep" })
+        assert:
+          - thunder.scratch_count == 2
+          - finn.scratch_count == 2
+        what_if: [scratch-dated-in-the-future, deleting-a-volunteer-with-scratch-reports]
+
+  badness-off-the-scale:
+    steps:
+      - step: The owner types 11 into Thunder's badness
+        do: |
+          table("cat").patch(2, #{ badness: 11 })
+        fails: "Badness goes from 1 (angel) to 10 (public enemy)"
+
+  deleting-a-room-with-cats-in-it:
+    steps:
+      - step: The owner tries to delete the Sunroom while Biscuit and Bortis live there
+        do: |
+          table("room").delete(1)
+        fails: "still has 2 cat(s) in it"
+
+  scratch-dated-in-the-future:
+    steps:
+      - step: A scratch is dated next week
+        do: |
+          table("scratch").insert(#{ cat_id: 2, volunteer_id: 6, happened_at: "2026-12-25T09:00:00Z", severity: "light" })
+        fails: "can't happen in the future"
+
+  deleting-a-volunteer-with-scratch-reports:
+    steps:
+      - step: The owner tries to delete Finn, who has scratch reports
+        do: |
+          table("volunteer").delete(6)
+        fails: "stay on the books"

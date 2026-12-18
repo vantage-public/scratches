@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+<title>Shadow, a cartoon cat</title>
+<circle cx="200" cy="200" r="190" fill="#ffd8a8"/>
+<circle cx="200" cy="200" r="150" fill="#ffffff" fill-opacity="0.35"/>
+<path d="M95 420 C95 330 130 290 200 290 C270 290 305 330 305 420 Z" fill="#212529"/>
+<ellipse cx="200" cy="380" rx="50" ry="60" fill="#343a40" fill-opacity="0.55"/>
+<path d="M110 150 L120 55 L185 115 Z" fill="#212529"/>
+<path d="M290 150 L280 55 L215 115 Z" fill="#212529"/>
+<path d="M125 135 L130 80 L170 118 Z" fill="#ffa8a8"/>
+<path d="M275 135 L270 80 L230 118 Z" fill="#ffa8a8"/>
+<ellipse cx="200" cy="195" rx="105" ry="98" fill="#212529"/>
+<ellipse cx="160" cy="190" rx="22" ry="12" fill="#ffd43b"/><ellipse cx="160" cy="190" rx="3" ry="11" fill="#2b2118"/><ellipse cx="240" cy="190" rx="22" ry="12" fill="#ffd43b"/><ellipse cx="240" cy="190" rx="3" ry="11" fill="#2b2118"/>
+<path d="M190 220 L210 220 L200 232 Z" fill="#e64980"/><path d="M178 244 Q205 258 224 238" stroke="#ffd43b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M150 232 L88 222 M150 242 L86 246 M250 232 L312 222 M250 242 L314 246" stroke="#adb5bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M18 30 H108 Q120 30 120 42 V74 Q120 86 108 86 H70 L50 106 L54 86 H18 Q6 86 6 74 V42 Q6 30 18 30 Z" fill="#ffffff" stroke="#2b2118" stroke-width="3"/>
+<text x="63" y="65" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="18" font-weight="bold" fill="#2b2118">...</text>
+</svg>

@@ -1,0 +1,20 @@
+# Scratch reports: every signed-in volunteer reads all of them.
+# Volunteers never write the table directly: the website's connection (api/volunteers.yaml,
+# `deny:` on each entity) refuses inserts, edits and deletes, and reports come only through
+# "I got scratched", which stamps the signed-in volunteer. That boundary is checked on the
+# wire by scripts/check_volunteer_writes.mjs, since these cases test the tables underneath.
+app: volunteers
+table: scratch
+cases:
+  - name: volunteers see every scratch report
+    as: volunteer.*
+    list: { count: { min: 1 } }
+
+  - name: a volunteer reads a report someone else filed
+    as: volunteer.aisha
+    record: { id: 1 }
+    read: { visible: true }
+
+  - name: a wrong password doesn't sign anyone in
+    as: intruder.wrong_password
+    expect: { sign_in: refused }

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Volunteers
+body:
+  - kind: binder
+    name: volunteers
+    observe: volunteer
+    params:
+      columns:
+        name: { label: Name, width: 160 }
+        email: { label: Email, width: 200 }
+        phone: { label: Phone, width: 140 }
+        scratch_count:
+          label: Times scratched
+          color: { success: ["<10"], warning: [">=10"], danger: [">=25"] }
+          width: 130
+        joined: { label: Joined, date_precision: day, width: 120 }
+      default_sort: { column: name, direction: asc }
+      row_actions:
+        - label: Set website password
+          icon: Key
+          action: |
+            let f = actions.web_password_form();
+            actions.set_web_password(#{ volunteer: row.id, password: f.password });
+        - { use: toggle_web_account, label: Switch website account off or on, icon: Power }

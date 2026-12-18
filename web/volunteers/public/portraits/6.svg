@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420">
+<title>Duchess, a cartoon cat</title>
+<circle cx="200" cy="200" r="190" fill="#ffc9c9"/>
+<circle cx="200" cy="200" r="150" fill="#ffffff" fill-opacity="0.35"/>
+<path d="M95 420 C95 330 130 290 200 290 C270 290 305 330 305 420 Z" fill="#adb5bd"/>
+<ellipse cx="200" cy="380" rx="50" ry="60" fill="#868e96" fill-opacity="0.55"/>
+<path d="M110 150 L120 55 L185 115 Z" fill="#adb5bd"/>
+<path d="M290 150 L280 55 L215 115 Z" fill="#adb5bd"/>
+<path d="M125 135 L130 80 L170 118 Z" fill="#ffa8a8"/>
+<path d="M275 135 L270 80 L230 118 Z" fill="#ffa8a8"/>
+<ellipse cx="200" cy="195" rx="105" ry="98" fill="#adb5bd"/>
+<path d="M98 220 Q80 260 110 280 Q120 300 150 296 Q175 312 200 300 Q225 312 250 296 Q280 300 290 280 Q320 260 302 220" fill="#adb5bd" stroke="#868e96" stroke-width="3"/>
+<ellipse cx="160" cy="190" rx="21" ry="19" fill="#ffffff"/><circle cx="162" cy="192" r="11" fill="#e8590c"/><ellipse cx="162" cy="192" rx="4" ry="6" fill="#2b2118"/><path d="M138 188 Q160 168 182 188 L182 170 L138 170 Z" fill="#adb5bd"/><path d="M138 188 Q160 172 182 188" stroke="#2b2118" stroke-width="3" fill="none"/><ellipse cx="240" cy="190" rx="21" ry="19" fill="#ffffff"/><circle cx="242" cy="192" r="11" fill="#e8590c"/><ellipse cx="242" cy="192" rx="4" ry="6" fill="#2b2118"/><path d="M218 188 Q240 168 262 188 L262 170 L218 170 Z" fill="#adb5bd"/><path d="M218 188 Q240 172 262 188" stroke="#2b2118" stroke-width="3" fill="none"/>
+<path d="M190 220 L210 220 L200 232 Z" fill="#e64980"/><path d="M186 248 Q200 242 214 248" stroke="#2b2118" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M150 232 L88 222 M150 242 L86 246 M250 232 L312 222 M250 242 L314 246" stroke="#2b2118" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 118 L165 88 L182 110 L200 76 L218 110 L235 88 L250 118 Z" fill="#ffd43b" stroke="#f08c00" stroke-width="3"/><circle cx="200" cy="96" r="6" fill="#da77f2"/>
+<path d="M18 30 H213 Q225 30 225 42 V74 Q225 86 213 86 H70 L50 106 L54 86 H18 Q6 86 6 74 V42 Q6 30 18 30 Z" fill="#ffffff" stroke="#2b2118" stroke-width="3"/>
+<text x="116" y="65" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="18" font-weight="bold" fill="#2b2118">Hssss. Charmed.</text>
+</svg>

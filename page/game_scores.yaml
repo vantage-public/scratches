@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=./page-schema-1.json
+title: Hall of Purr
+body:
+  - kind: binder
+    name: game_scores
+    observe: game_score
+    params:
+      allow_add: false
+      allow_edit: false
+      columns:
+        score: { label: Purrs }
+        volunteer.name: { label: Player }
+        played_at: { label: Played, render: relative }
+      default_sort: { column: score, direction: desc }
