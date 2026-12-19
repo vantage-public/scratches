@@ -3,8 +3,8 @@
 #   docker build --build-arg API=volunteers -t scratches .
 # Run it with VANTAGE_PROFILE=prod and SECRET_POSTGRES_URL as an environment variable; no .env
 # file goes into the image. Health: GET /v1/ready.
-ARG WEB_DEV=romaninsh/vantage-web-dev:1.20.2
-ARG SERVER=romaninsh/vantage-server:1.20.2
+ARG WEB_DEV=romaninsh/vantage-web-dev:1.20.8
+ARG SERVER=romaninsh/vantage-server:1.20.8
 
 # The built site is plain files, so this stage runs natively even when the image is for another platform.
 FROM --platform=$BUILDPLATFORM ${WEB_DEV} AS web
